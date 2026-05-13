@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav>
+<h2>🌿 AgroAI</h2>
+</nav>
+
+<div class="main">
+
+<div class="left-panel">
+
+<h3>📷 Capture / Upload Leaf Image</h3>
+
+<div id="uploadBox" class="upload-box">
+    <input type="file" id="fileInput" hidden>
+
+    <div id="uploadContent">
+        <p>📁 Click to Upload Image</p>
+        <span>JPG • PNG • WEBP</span>
+    </div>
+
+    <div id="preview"></div>
+</div>
+
+<div class="buttons">
+    <button id="uploadBtn">📁 Upload</button>
+    <button onclick="startCamera()">📷 Camera</button>
+    <button onclick="capture()">📸 Capture</button>
+</div>
+
+<button id="analyzeBtn" class="hidden analyze-btn">🔍 Analyze</button>
+
+<video id="video" autoplay playsinline class="hidden"></video>
+
+</div>
+
+<div class="right-panel">
+
+<div id="defaultState">
+    <h3>🌱 Ready for Analysis</h3>
+    <p>Scan a leaf to see diagnosis here</p>
+</div>
+
+<div id="resultContent" class="hidden">
+
+<h3>🧪 Diagnosis Result</h3>
+
+<h2 id="prediction"></h2>
+<p id="confidence"></p>
+
+<div class="bar">
+<div id="progress"></div>
+</div>
+
+<div id="severity" class="badge"></div>
+
+<div class="grid">
+<div>Pathogen: <span id="pathogen"></span></div>
+<div>Spread: <span id="spread"></span></div>
+<div>Season: <span id="season"></span></div>
+<div>Impact: <span id="impact"></span></div>
+</div>
+
+<p><b>Symptoms:</b> <span id="symptoms"></span></p>
+
+<h4>💊 Treatment</h4>
+<ul id="treatment"></ul>
+
+</div>
+
+</div>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
